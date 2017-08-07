@@ -27,6 +27,22 @@ This guide describes how you can contribute improvements to source code.
 ### Code reviews
 Expect a good amount of feedback as part of any pull request. Pull requests will be reviewed and tested, and may be rejected for various reasons. If rejected because it would cause a breaking change or includes a feature that is out of scope, it will be closed permanently. If rejected because the proposed changes failed code review or testing, please review feedback, fix and reopen as necessary.  
 
+### Offline Data
+
+If your sample requires offline data (such as a tile package or mobile map package on disk), this will need to be added to an arcGIS Online portal. Each sample viewer includes a [`DataManager` class](https://github.com/Esri/arcgis-runtime-samples-dotnet/blob/master/src/iOS/Xamarin.iOS/Managers/DataManager.cs) to facilitate a consistent approach to managing offline data. The steps for adding offline data to a sample are as follows:
+
+* Update metadata.json to indicate `true` for `RequiresOfflineData`
+* Update the metadata.json file with a `DataItemIds` key, with a collection of string Ids referenced by your sample
+    * [e.g. `DataItemIds: ["3f1bbf0ec70b409a975f5c91f363fe7d"],`](https://github.com/Esri/arcgis-runtime-samples-dotnet/blob/master/src/WPF/ArcGISRuntime.WPF.Samples/Samples/Map/OpenMobileMap/metadata.json#L9)
+* Update your code to:
+    * Check for the existence of the desired file (by name) in local storage (`System.IO.File.Exists(path)`)
+    * Download the file if not already present (`GetData` static method on the data manager`
+    * Pass the path to the file in local storage
+
+For an example of a sample using offline data, see [**Open Mobile Map (map package)**](https://github.com/Esri/arcgis-runtime-samples-dotnet/tree/master/src/iOS/Xamarin.iOS/Samples/Map/OpenMobileMap), located under the "map" category.
+
+For consistency, merged samples will need to reference data from an Esri-internal ArcGIS Online portal. If your sample uses offline data, @mention a team member or reviewer and provide a link to the referenced file for review. 
+
 ### License
 By contributing your code, you agree to license your contribution under the terms of the [Apache License, Version 2.0](license.txt).      
 
