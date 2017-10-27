@@ -44,4 +44,4 @@ private async Task<string> GetStyleDictionaryPath()
 }
 ```
 
-> Note that in the above code snipped, "FeatureLayerDictionaryRenderer" is the name of the sample. Be sure to replace this with the name of the sample you're implementing to avoid conflicts with files from other samples.
+> Note that in the above code snippet, "FeatureLayerDictionaryRenderer" is the name of the sample. Be sure to replace this with the name of the sample you're implementing to avoid conflicts with files from other samples.
