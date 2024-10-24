@@ -48,6 +48,6 @@ For an example of a sample using offline data, see [**Open Mobile Map (map packa
 
 ### License
 
-By contributing your code, you agree to license your contribution under the terms of the [Apache License, Version 2.0](license.txt).      
+By contributing your code, you agree to license your contribution under the terms of the [Apache License, Version 2.0](https://github.com/Esri/arcgis-maps-sdk-dotnet-samples#Apache-2.0-1-ov-file).      
 
 Your contributions should be an original work of authorship by you, including any modifications or additions to an existing work, that is intentionally submitted for inclusion in this repo. Contributions that require an additional third-party license or have other restrictions (including, but not limited to, related patents and trademarks) will be rejected.  
